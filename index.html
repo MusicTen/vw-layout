@@ -11,9 +11,11 @@
     <!-- built files will be auto injected -->
     <script>
       window.onload = function() {
-        window.viewportUnitsBuggyfill.init({
-          hacks: window.viewportUnitsBuggyfillHacks
-        });
+        if (window.viewportUnitsBuggyfill) {
+          window.viewportUnitsBuggyfill.init({
+            hacks: window.viewportUnitsBuggyfillHacks
+          });
+        }
 
         var winDPI = window.devicePixelRatio;
         var uAgent = window.navigator.userAgent;
