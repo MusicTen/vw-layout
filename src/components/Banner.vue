@@ -26,6 +26,6 @@ export default {
     z-index: 5000;
   }
   [w-750-235]{
-    aspect-ratio:'750:250';
+    aspect-ratio:'750:235';
   }
 </style>

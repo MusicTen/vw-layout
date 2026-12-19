@@ -5,7 +5,7 @@
 			<ul class="block-item" w-369> 
 				<li> 
 				<figure> 
-					<img src="//gw.alicdn.com/mt/TB1eQR.SpXXXXbcaFXXXXXXXXXX-369-369.png" alt="" width="100%"> 
+					<img src="//gw.alicdn.com/mt/TB1eQR.SpXXXXbcaFXXXXXXXXXX-369-369.png" alt="" width="369" height="369">
 				</figure> 
 				<figcaption> 
 					<h2>荐形容的狠货厚高的工人的</h2> 
@@ -17,7 +17,7 @@
 			<ul class="block-item" w-369> 
 				<li> 
 				<figure> 
-					<img src="//gw.alicdn.com/mt/TB1cuCrSpXXXXafaXXXXXXXXXXX-369-560.png" alt="" width="100%"> 
+					<img src="//gw.alicdn.com/mt/TB1cuCrSpXXXXafaXXXXXXXXXXX-369-560.png" alt="" width="369" height="560">
 				</figure> 
 				<figcaption> 
 					<h2><span class="bable">新品</span>荐形容的狠货厚高的工</h2> 

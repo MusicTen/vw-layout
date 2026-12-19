@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <title>vw-layout</title>
-    <script src="//g.alicdn.com/fdilab/lib3rd/viewport-units-buggyfill/0.6.2/??viewport-units-buggyfill.hacks.min.js,viewport-units-buggyfill.min.js"></script>
+    <script async src="https://g.alicdn.com/fdilab/lib3rd/viewport-units-buggyfill/0.6.2/??viewport-units-buggyfill.hacks.min.js,viewport-units-buggyfill.min.js"></script>
   </head>
   <body>
     <div id="app"></div>
-    <!-- built files will be auto injected -->
+    <details id="metrics">
+      <summary>查看设备信息</summary>
+      <p></p>
+    </details>
     <script>
       window.onload = function() {
         if (window.viewportUnitsBuggyfill) {
@@ -16,28 +19,20 @@
             hacks: window.viewportUnitsBuggyfillHacks
           });
         }
-
-        var winDPI = window.devicePixelRatio;
-        var uAgent = window.navigator.userAgent;
-        var screenHeight = window.screen.height;
-        var screenWidth = window.screen.width;
-        var winWidth = window.innerWidth;
-        var winHeight = window.innerHeight;
-        alert(
-          "Windows DPI:" +
-            winDPI +
-            ";\ruAgent:" +
-            uAgent +
-            ";\rScreen Width:" +
-            screenWidth +
-            ";\rScreen Height:" +
-            screenHeight +
-            ";\rWindow Width:" +
-            winWidth +
-            ";\rWindow Height:" +
-            winHeight
-        );
       };
+
+      var metrics = document.getElementById('metrics');
+      function showMetrics() {
+        if (!metrics.open) return;
+        metrics.querySelector('p').textContent = [
+          '设备像素比 ' + window.devicePixelRatio,
+          '屏幕 ' + screen.width + ' × ' + screen.height,
+          '视口 ' + window.innerWidth + ' × ' + window.innerHeight,
+          navigator.userAgent
+        ].join('\n');
+      }
+      metrics.addEventListener('toggle', showMetrics);
+      window.addEventListener('resize', showMetrics);
     </script>
   </body>
 </html>

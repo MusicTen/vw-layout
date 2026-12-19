@@ -1,5 +1,5 @@
 <template>
-  <div id="app">
+  <div id="app" @error.capture="showDimensions">
     <banner />
     <grid />
     <block />
@@ -20,6 +20,25 @@ export default {
     Grid,
     Block,
     List
+  },
+  methods: {
+    // 图片不可用时仍按设计稿的尺寸展示布局，避免列表塌陷。
+    showDimensions({ target }) {
+      if (target.tagName !== 'IMG' || target.src.startsWith('data:')) return;
+      const box = target.closest('[aspect-ratio]');
+      const [width, height] = box
+        ? box.getAttribute('aspect-ratio').split('/').map(Number)
+        : [Number(target.getAttribute('width')), Number(target.getAttribute('height'))];
+      if (!(width > 0 && height > 0)) return;
+      const label = width + ' × ' + height;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}">
+        <rect width="100%" height="100%" fill="#e6eff4" stroke="#fff" stroke-width="2"/>
+        <text x="50%" y="50%" dy=".35em" text-anchor="middle" font-size="28"
+          font-family="sans-serif" fill="#345069">${label}</text>
+      </svg>`;
+      target.alt = '图片未加载，布局尺寸 ' + label;
+      target.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
   }
 };
 </script>
@@ -50,6 +69,19 @@ img {
   height: auto;
   vertical-align: top;
   content: normal !important;
+}
+#metrics {
+  padding: 16px;
+  background: white;
+  color: #444;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+#metrics p {
+  white-space: pre-line;
+}
+#metrics summary {
+  cursor: pointer;
 }
   [aspectratio] {
 	  position: relative;
